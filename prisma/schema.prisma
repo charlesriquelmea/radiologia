@@ -23,23 +23,24 @@ model Order {
   coursePrice Decimal @db.Decimal(10, 2)
 
   // Payment Info
-  paymentStatus       PaymentStatus @default(PENDING)
-  mercadopagoOrderId  String?       @unique
-  mercadopagoPaymentId String?      @unique
-  paymentMethod       String?
-  paidAmount          Decimal?      @db.Decimal(10, 2)
-  currency            String        @default("MXN")
+  paymentStatus        PaymentStatus @default(PENDING)
+  mercadopagoOrderId   String?       @unique
+  mercadopagoPaymentId String?       @unique
+  paymentMethod        String?
+  paidAmount           Decimal?      @db.Decimal(10, 2)
+  currency             String        @default("MXN")
 
   // Frappe LMS Info
-  frappeUserId     String?
-  frappeEnrolled   Boolean @default(false)
-  enrollmentError  String?
-  credentialsSent  Boolean @default(false)
+  frappeUserId    String?
+  frappeEnrolled  Boolean @default(false)
+  enrollmentError String?
+  credentialsSent Boolean @default(false)
 
   // Metadata
-  ipAddress        String?
-  userAgent        String?
-  metadata         Json?
+  ipAddress     String?
+  userAgent     String?
+  metadata      Json?
+  webhookEvents WebhookEvent[]
 
   @@index([customerEmail])
   @@index([mercadopagoOrderId])
@@ -53,18 +54,18 @@ model WebhookEvent {
   createdAt DateTime @default(now())
 
   // Event Info
-  eventType     String
-  eventId       String  @unique
-  processed     Boolean @default(false)
+  eventType       String
+  eventId         String  @unique
+  processed       Boolean @default(false)
   processingError String?
 
   // Raw Data
-  payload       Json
-  signature     String?
+  payload   Json
+  signature String?
 
   // Related Order
-  orderId       String?
-  order         Order?  @relation(fields: [orderId], references: [id])
+  orderId String?
+  order   Order?  @relation(fields: [orderId], references: [id])
 
   @@index([eventId])
   @@index([processed])

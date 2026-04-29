@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
@@ -13,7 +13,7 @@ import Link from 'next/link'
 
 const steps = ['Información', 'Pago']
 
-export default function CheckoutPage() {
+function CheckoutContent() {
   const searchParams = useSearchParams()
   const courseId = searchParams.get('course')
   const course = courses.find((c) => c.id === courseId)
@@ -240,7 +240,7 @@ export default function CheckoutPage() {
                         <p className="font-semibold text-sm">{course.title}</p>
                         <p className="text-xs text-muted-foreground mt-1">{course.level}</p>
                       </div>
-                      <p className="font-semibold text-sm flex-shrink-0">${course.price}</p>
+                      <p className="font-semibold text-sm shrink-0">${course.price}</p>
                     </div>
 
                     <div className="space-y-2 pt-4">
@@ -272,5 +272,13 @@ export default function CheckoutPage() {
 
       <Footer />
     </div>
+  )
+}
+
+export default function CheckoutPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Cargando...</div>}>
+      <CheckoutContent />
+    </Suspense>
   )
 }

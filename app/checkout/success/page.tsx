@@ -1,9 +1,12 @@
+"use client"
+
 import Link from 'next/link'
 import { CheckCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { Suspense } from 'react'
 
-export default function CheckoutSuccessPage() {
+function SuccessContent() {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
       <Card className="max-w-md w-full p-8 text-center">
@@ -42,5 +45,13 @@ export default function CheckoutSuccessPage() {
         </p>
       </Card>
     </div>
+  )
+}
+
+export default function SuccessPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Cargando...</div>}>
+      <SuccessContent />
+    </Suspense>
   )
 }
