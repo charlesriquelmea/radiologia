@@ -1,7 +1,7 @@
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
 import { Button } from '@/components/ui/button'
-import { Empty } from '@/components/ui/empty'
+import { Empty, EmptyMedia, EmptyTitle, EmptyDescription } from '@/components/ui/empty'
 import { ArrowLeft, ShoppingCart } from 'lucide-react'
 import Link from 'next/link'
 
@@ -22,11 +22,13 @@ export default function CartPage() {
           <h1 className="font-serif text-4xl font-bold mb-12">Tu Carrito</h1>
 
           <div className="text-center py-20">
-            <Empty
-              icon={ShoppingCart}
-              title="Tu carrito está vacío"
-              description="Explora nuestro catálogo y agrega cursos para empezar"
-            />
+            <Empty>
+              <EmptyMedia variant="icon">
+                <ShoppingCart />
+              </EmptyMedia>
+              <EmptyTitle>Tu carrito está vacío</EmptyTitle>
+              <EmptyDescription>Explora nuestro catálogo y agrega cursos para empezar</EmptyDescription>
+            </Empty>
             
             <Link href="/catalogo" className="mt-8">
               <Button className="gap-2">

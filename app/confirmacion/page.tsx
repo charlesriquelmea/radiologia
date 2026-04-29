@@ -6,8 +6,9 @@ import { Footer } from '@/components/footer'
 import { Button } from '@/components/ui/button'
 import { CheckCircle, AlertCircle, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
+import { Suspense } from 'react'
 
-export default function ConfirmacionPage() {
+function ConfirmacionContent() {
   const searchParams = useSearchParams()
   const status = searchParams.get('status') || 'error'
   const email = searchParams.get('email') || ''
@@ -42,15 +43,15 @@ export default function ConfirmacionPage() {
                     <h3 className="font-semibold mb-4">Próximos pasos:</h3>
                     <ol className="space-y-3 text-sm">
                       <li className="flex gap-3">
-                        <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-xs font-semibold">1</span>
+                        <span className="shrink-0 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-xs font-semibold">1</span>
                         <span>Revisa tu email para obtener tu enlace de acceso</span>
                       </li>
                       <li className="flex gap-3">
-                        <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-xs font-semibold">2</span>
+                        <span className="shrink-0 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-xs font-semibold">2</span>
                         <span>Crea tu cuenta en la plataforma de aprendizaje</span>
                       </li>
                       <li className="flex gap-3">
-                        <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-xs font-semibold">3</span>
+                        <span className="shrink-0 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-xs font-semibold">3</span>
                         <span>Comienza a aprender y disfruta del acceso de por vida</span>
                       </li>
                     </ol>
@@ -125,5 +126,13 @@ export default function ConfirmacionPage() {
 
       <Footer />
     </div>
+  )
+}
+
+export default function ConfirmacionPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Cargando...</div>}>
+      <ConfirmacionContent />
+    </Suspense>
   )
 }

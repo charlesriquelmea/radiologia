@@ -6,7 +6,7 @@ import { Footer } from '@/components/footer'
 import { CourseCard } from '@/components/course-card'
 import { CourseFilters } from '@/components/course-filters'
 import { courses } from '@/lib/mock-data'
-import { Empty } from '@/components/ui/empty'
+import { Empty, EmptyTitle, EmptyDescription } from '@/components/ui/empty'
 
 export default function CatalogPage() {
   const [searchQuery, setSearchQuery] = useState('')
@@ -67,7 +67,10 @@ export default function CatalogPage() {
             {/* Courses Grid */}
             <div className="lg:col-span-3">
               {filteredCourses.length === 0 ? (
-                <Empty title="No se encontraron cursos" description="Intenta ajustar tus filtros de búsqueda" />
+                <Empty>
+                  <EmptyTitle>No se encontraron cursos</EmptyTitle>
+                  <EmptyDescription>Intenta ajustar tus filtros de búsqueda</EmptyDescription>
+                </Empty>
               ) : (
                 <>
                   <p className="text-sm text-muted-foreground mb-6">
