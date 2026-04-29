@@ -77,17 +77,17 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
                   <p className="text-3xl font-serif font-bold">${course.price}</p>
                 </div>
 
-                <Link href={`/checkout?course=${course.id}`} className="w-full">
+                {/* <Link href={`/checkout?course=${course.id}`} className="w-full">
                   <Button size="lg" className="w-full gap-2">
                     Comprar Ahora
                     <ArrowRight className="w-4 h-4" />
                   </Button>
-                </Link>
+                </Link> */}
 
-                <Button variant="outline" className="w-full" disabled>
+                {/* <Button variant="outline" className="w-full" disabled>
                   <Play className="w-4 h-4 mr-2" />
                   Ver Demostración
-                </Button>
+                </Button> */}
 
                 <div className="space-y-3 pt-6 border-t border-border">
                   <h3 className="font-semibold">Incluye:</h3>
@@ -173,10 +173,10 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
               Comienza hoy y obtén acceso ilimitado al contenido del curso
             </p>
             <Link href={`/checkout?course=${course.id}`}>
-              <Button size="lg" className="gap-2">
+              {/* <Button size="lg" className="gap-2">
                 Comprar Ahora - ${course.price}
                 <ArrowRight className="w-4 h-4" />
-              </Button>
+              </Button> */}
             </Link>
           </div>
         </section>
